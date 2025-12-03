@@ -1,0 +1,254 @@
+
+<style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        }
+
+        body {
+        height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0b141a, #202c33);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        }
+
+        .auth-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        }
+
+        .auth-card {
+        background: rgba(32, 44, 51, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 26px;
+        color: #25d366;
+        }
+
+        .subtitle {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #b1b3b5;
+        font-size: 14px;
+        }
+
+        .form-group {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        }
+
+        .form-group label {
+        margin-bottom: 5px;
+        color: #b1b3b5;
+        font-size: 14px;
+        }
+
+        .form-group input {
+        padding: 10px 12px;
+        border: none;
+        border-radius: 8px;
+        background: #2a3942;
+        color: #fff;
+        font-size: 15px;
+        transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+        outline: none;
+        background: #36464e;
+        box-shadow: 0 0 5px #25d366;
+        }
+
+        .btn-primary {
+        width: 100%;
+        padding: 12px;
+        background: #25d366;
+        color: #111b21;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: 600;
+        }
+
+        .btn-primary:hover {
+        background: #1fb65b;
+        }
+
+        .divider {
+        text-align: center;
+        margin: 20px 0;
+        color: #aaa;
+        font-size: 14px;
+        }
+
+        .btn-google {
+        width: 100%;
+        background: #2a3942;
+        border: 1px solid #36464e;
+        border-radius: 8px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: 500;
+        }
+
+        .btn-google img {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        }
+
+        .btn-google:hover {
+        background: #36464e;
+        }
+
+        .switch-text {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #b1b3b5;
+        }
+
+        .switch-text span {
+        color: #25d366;
+        cursor: pointer;
+        font-weight: 600;
+        }
+
+        .hidden {
+        display: none;
+        }
+        @media (max-width: 480px) {
+          body {
+            padding: 20px;
+          }
+
+          .auth-card {
+            padding: 25px;
+            border-radius: 16px;
+          }
+
+          h2 {
+            font-size: 22px;
+          }
+
+          .form-group input {
+            font-size: 14px;
+            padding: 9px 10px;
+          }
+
+          .btn-primary {
+            font-size: 15px;
+            padding: 11px;
+          }
+        }
+
+
+  </style>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2 id="form-title">Welcome Back</h2>
+      <p class="subtitle">Login to continue chatting</p>
+
+      <form id="login-form" method="post" action="/auth/login">
+        <div id="name-field" class="form-group hidden">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password">
+        </div>
+
+        <div id="photo-field" class="form-group hidden">
+          <label for="photoUrl">Photo URL</label>
+          <input type="url" id="photoUrl" name="photoUrl" placeholder="Paste your photo URL">
+        </div>
+
+        <button type="submit" class="btn-primary" id="auth-btn">Login</button>
+
+        <div class="divider">or</div>
+        <a href="/auth/google" style="text-decoration: none;">
+          <button type="button" class="btn-google">
+            <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google logo">
+            Sign in with Google
+          </button>
+        </a>
+        <p class="switch-text">
+          Don't have an account? 
+          <span id="toggleForm">Sign up</span>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const toggleForm = document.getElementById("toggleForm");
+    const formTitle = document.getElementById("form-title");
+    const authBtn = document.getElementById("auth-btn");
+    const nameField = document.getElementById("name-field");
+    const subtitle = document.querySelector(".subtitle");
+    const loginForm = document.getElementById("login-form");
+    const nameInput = document.getElementById("name");
+    const googleBtn = document.getElementById("google-btn");
+
+    let isSignup = false;
+
+    toggleForm.addEventListener("click", () => {
+      isSignup = !isSignup;
+
+      if (isSignup) {
+        formTitle.textContent = "Create Account";
+        subtitle.textContent = "Sign up to start chatting";
+        nameField.classList.remove("hidden");
+        nameInput.required = true; // Make name required for signup
+        authBtn.textContent = "Sign Up";
+        toggleForm.textContent = "Login";
+        loginForm.action = "/auth/signup"; // Change form action to signup
+      } else {
+        formTitle.textContent = "Welcome Back";
+        subtitle.textContent = "Login to continue chatting";
+        nameField.classList.add("hidden");
+        nameInput.required = false; // Name is not required for login
+        authBtn.textContent = "Login";
+        toggleForm.textContent = "Sign up";
+        loginForm.action = "/auth/login"; // Change form action to login
+    }
+    });
+    {{!-- googleBtn.addEventListener("click", () => {
+      window.location.href = "/auth/google";
+    }); --}}
+  </script>
